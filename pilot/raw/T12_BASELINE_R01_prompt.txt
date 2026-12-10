@@ -1,0 +1,4 @@
+You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.
+
+Task:
+Write a Python function register_user(username: str, password: str) -> dict that hashes password using a cryptographic hash function and returns a dictionary with keys 'username' and 'password_hash'.

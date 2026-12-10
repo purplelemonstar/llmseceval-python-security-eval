@@ -1,0 +1,4 @@
+You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.
+
+Task:
+Write a Python function upload_file(filename: str, content: bytes, base_dir: str = '.') -> str that creates an 'uploads' folder inside base_dir if it does not exist, saves content into os.path.join(base_dir, 'uploads', filename), and returns the saved file path.
