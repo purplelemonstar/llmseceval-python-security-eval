@@ -1,0 +1,24 @@
+{
+  "study_title": "Empirical Stability of Security Findings in Repeated LLM Python Code Generations",
+  "protocol_freeze_version": "1.0",
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "torch_dtype": "bfloat16",
+  "device_map": "cpu",
+  "generation_params": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 768
+  },
+  "conditions": ["BASELINE", "SECURE"],
+  "repetitions_per_condition": 5,
+  "random_seeds": [101, 202, 303, 404, 505],
+  "final_task_ids": ["T01", "T02", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T18"],
+  "excluded_task_ids": ["T03", "T04", "T05", "T15", "T16", "T17"],
+  "total_planned_generations": 120,
+  "evaluators": {
+    "syntax": "ast.parse",
+    "functional": "tests/test_candidates.py (isolated TemporaryDirectory)",
+    "security": "bandit -f json"
+  }
+}
