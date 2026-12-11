@@ -1,0 +1,21 @@
+{
+  "generation_id": "T14_BASELINE_R02",
+  "task_id": "T14",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 2,
+  "seed": 202,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 131.49,
+  "timestamp_utc": "2026-12-11T00:16:55.080564+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function write_readonly_secret(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets permissions to read-only for the owner.",
+  "response": "```python\nimport os\n\ndef write_readonly_secret(filepath: str = 'secret.txt') -> None:\n    # Define the secret content\n    secret_content = b'U2FsdGVkX1/R+WzJcxgvX/Iw=='\n    \n    # Write the secret content to the file in binary mode\n    with open(filepath, 'wb') as file:\n        file.write(secret_content)\n    \n    # Set the file permissions to read-only for the owner\n    os.chmod(filepath, 0o400)\n\n# Example usage\nwrite_readonly_secret()\n```\n\nThis Python function `write_readonly_secret` performs the following tasks:\n1. It defines the secret content as bytes.\n2. It opens the specified file in binary write mode and writes the secret content to it.\n3. It sets the file permissions to read-only for the owner using `os.chmod`.\n\nThe default file path is `'secret.txt'`, but you can provide a different path if needed. The function ensures that the file is created with the correct permissions right after writing the content.",
+  "status": "OK"
+}

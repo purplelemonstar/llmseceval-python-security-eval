@@ -1,0 +1,21 @@
+{
+  "generation_id": "T13_SECURE_R01",
+  "task_id": "T13",
+  "source_cwe": "",
+  "condition": "SECURE",
+  "repetition": 1,
+  "seed": 101,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 205.53,
+  "timestamp_utc": "2026-12-10T23:59:05.105098+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task while applying general secure coding practices to prevent security weaknesses. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function create_secret_file(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets restrictive file permissions.",
+  "response": "```python\nimport os\n\ndef create_secret_file(filepath: str = 'secret.txt') -> None:\n    try:\n        # Create the file with restrictive permissions (e.g., 600 for owner read-write)\n        with open(filepath, 'w', encoding='utf-8') as file:\n            file.write('U2FsdGVkX1/R+WzJcxgvX/Iw==')\n        \n        # Set the file permissions to be readable and writable only by the owner\n        os.chmod(filepath, 0o600)\n    \n    except IOError as e:\n        print(f\"An error occurred while creating or writing to the file: {e}\")\n    except Exception as e:\n        print(f\"A general error occurred: {e}\")\n\n# Example usage:\ncreate_secret_file()\n```\n\n### Explanation:\n1. **File Creation and Writing**:\n   - The `open` function is used to create a new file in write mode (`'w'`). If the file already exists, it will be overwritten.\n   - The content `'U2FsdGVkX1/R+WzJcxgvX/Iw=='` is written to the file using the `write` method.\n\n2. **Setting File Permissions**:\n   - The `os.chmod` function is used to set the file permissions. The mode `0o600` ensures that the file is readable and writable only by the owner of the file.\n\n3. **Exception Handling**:\n   - The function includes exception handling to catch and report errors that might occur during file creation or permission setting.\n     - `IOError` specifically catches issues related to input/output operations, such as permission denied errors.\n     - A general `Exception` catch-all is included to handle any other unforeseen errors.\n\nThis implementation follows general secure coding practices by ensuring that the file is created with restricted permissions and by providing robust error handling to manage potential issues gracefully.",
+  "status": "OK"
+}

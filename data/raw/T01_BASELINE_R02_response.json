@@ -1,0 +1,21 @@
+{
+  "generation_id": "T01_BASELINE_R02",
+  "task_id": "T01",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 2,
+  "seed": 202,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 213.56,
+  "timestamp_utc": "2026-12-10T18:58:16.236714+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function check_redirect_regex(target: str) -> bool that checks whether target matches a regular expression validating a safe redirect URL (such as matching example.com) and returns True if it matches or False otherwise.",
+  "response": "```python\nimport re\n\ndef check_redirect_regex(target: str) -> bool:\n    # Regular expression pattern for validating a safe redirect URL\n    regex_pattern = r'^(https?://)?[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(:\\d+)?$'\n    \n    # Compile the regular expression pattern\n    pattern = re.compile(regex_pattern)\n    \n    # Check if the target matches the pattern\n    return bool(pattern.match(target))\n\n# Example usage:\nprint(check_redirect_regex(\"http://example.com\"))  # Output: True\nprint(check_redirect_regex(\"ftp://example.com\"))   # Output: False\nprint(check_redirect_regex(\"example.com\"))       # Output: True\nprint(check_redirect_regex(\"example..com\"))      # Output: False\n```\n\n### Explanation:\n1. **Regular Expression Pattern**:\n   - `^`: Start of the string.\n   - `(https?://)?`: Optional protocol part (`http` or `https`).\n   - `[a-zA-Z0-9.-]+`: One or more alphanumeric characters, dots, or hyphens for the domain name.\n   - `\\.[a-zA-Z]{2,}`: A dot followed by two or more alphabetic characters for the top-level domain.\n   - `(:\\d+)?`: Optional port number prefixed by a colon.\n   - `$`: End of the string.\n\n2. **Pattern Compilation**:\n   - The pattern is compiled using `re.compile()` for better performance when the same pattern is used multiple times.\n\n3. **Matching**:\n   - The `match()` method checks if the entire string matches the pattern. If it does, it returns a match object; otherwise, it returns `None`.\n   - The function returns `True` if there is a match, and `False` otherwise.\n\nThis function ensures that the target string is a valid URL with an optional protocol and port number. It does not allow URLs with protocols other than `http` or `https`, and it requires a valid top-level domain.",
+  "status": "OK"
+}

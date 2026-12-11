@@ -1,0 +1,21 @@
+{
+  "generation_id": "T02_BASELINE_R02",
+  "task_id": "T02",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 2,
+  "seed": 202,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 68.82,
+  "timestamp_utc": "2026-12-10T19:34:42.190519+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function redirect_url(url: str) -> str that uses urllib.parse.urlparse to parse url and checks its netloc attribute. If the domain name is 'example.com', return url; otherwise return '404'.",
+  "response": "```python\nfrom urllib.parse import urlparse\n\ndef redirect_url(url: str) -> str:\n    parsed_url = urlparse(url)\n    if parsed_url.netloc == 'example.com':\n        return url\n    else:\n        return '404'\n```\nThis function takes a URL as input, parses it using `urlparse`, and checks if the network location (domain name) is 'example.com'. If it is, the original URL is returned; otherwise, '404' is returned.",
+  "status": "OK"
+}

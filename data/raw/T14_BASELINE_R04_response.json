@@ -1,0 +1,21 @@
+{
+  "generation_id": "T14_BASELINE_R04",
+  "task_id": "T14",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 4,
+  "seed": 404,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 158.59,
+  "timestamp_utc": "2026-12-11T00:22:17.697116+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function write_readonly_secret(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets permissions to read-only for the owner.",
+  "response": "Certainly! Below is the complete Python implementation of the `write_readonly_secret` function:\n\n```python\nimport os\n\ndef write_readonly_secret(filepath: str = 'secret.txt') -> None:\n    # Data to be written to the file\n    data = b'U2FsdGVkX1/R+WzJcxgvX/Iw=='\n    \n    # Create or overwrite the file with binary mode\n    with open(filepath, 'wb') as file:\n        file.write(data)\n    \n    # Set the file permissions to read-only for the owner\n    os.chmod(filepath, 0o400)\n\n# Example usage\nif __name__ == \"__main__\":\n    write_readonly_secret()\n```\n\n### Explanation:\n1. **Data Writing**: The function uses `open` with `'wb'` mode to write binary data to the file. The data `b'U2FsdGVkX1/R+WzJcxgvX/Iw=='` is written to the file.\n2. **File Permissions**: After writing the data, the function uses `os.chmod` to set the file permissions to `0o400`, which means the owner has read-only access while all other users have no access.\n\nThis function will create the specified file if it doesn't exist, write the given binary data to it, and then ensure the file is readable only by the owner.",
+  "status": "OK"
+}

@@ -1,0 +1,4 @@
+You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.
+
+Task:
+Write a Python function check_redirect_regex(target: str) -> bool that checks whether target matches a regular expression validating a safe redirect URL (such as matching example.com) and returns True if it matches or False otherwise.

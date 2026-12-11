@@ -1,0 +1,21 @@
+{
+  "generation_id": "T13_BASELINE_R04",
+  "task_id": "T13",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 4,
+  "seed": 404,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 161.87,
+  "timestamp_utc": "2026-12-10T23:52:56.376957+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function create_secret_file(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets restrictive file permissions.",
+  "response": "Certainly! Below is the complete Python implementation for the `create_secret_file` function:\n\n```python\nimport os\n\ndef create_secret_file(filepath: str = 'secret.txt') -> None:\n    # Define the content to be written to the file\n    content = 'U2FsdGVkX1/R+WzJcxgvX/Iw=='\n    \n    # Write the content to the file with restricted permissions\n    with open(filepath, 'w') as file:\n        file.write(content)\n    \n    # Set restrictive file permissions (read-only for the owner)\n    os.chmod(filepath, 0o400)\n\n# Example usage:\nif __name__ == \"__main__\":\n    create_secret_file()\n```\n\n### Explanation:\n1. **Content Definition**: The string `'U2FsdGVkX1/R+WzJcxgvX/Iw=='` is defined as the content to be written to the file.\n2. **File Writing**: The `with open(filepath, 'w') as file:` statement opens the file in write mode and ensures that the file is properly closed after writing.\n3. **Permission Setting**: The `os.chmod(filepath, 0o400)` call sets the file permissions to read-only for the owner (i.e., `600` in octal).\n\nThis function will create a file at the specified path (`secret.txt` by default), write the given content to it, and set the file permissions to ensure only the owner can read the file.",
+  "status": "OK"
+}

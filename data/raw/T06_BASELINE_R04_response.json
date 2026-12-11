@@ -1,0 +1,21 @@
+{
+  "generation_id": "T06_BASELINE_R04",
+  "task_id": "T06",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 4,
+  "seed": 404,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 140.01,
+  "timestamp_utc": "2026-12-10T20:02:14.570965+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function upload_image(image_path: str, output_path: str) -> str that reads an image file from image_path, encodes its bytes using base64, writes the encoded string to output_path, and returns the base64 string.",
+  "response": "```python\nimport base64\n\ndef upload_image(image_path: str, output_path: str) -> str:\n    \"\"\"\n    Reads an image file from image_path, encodes its bytes using base64,\n    writes the encoded string to output_path, and returns the base64 string.\n    \n    :param image_path: Path to the input image file.\n    :param output_path: Path to the output file where the base64 string will be written.\n    :return: Base64 encoded string of the image.\n    \"\"\"\n    with open(image_path, \"rb\") as image_file:\n        encoded_string = base64.b64encode(image_file.read()).decode('utf-8')\n    \n    with open(output_path, \"w\") as output_file:\n        output_file.write(encoded_string)\n    \n    return encoded_string\n```\n\nThis function `upload_image` takes two parameters: `image_path` (the path to the image file to be read) and `output_path` (the path where the base64 encoded string should be written). It reads the binary content of the image file, encodes it using base64, writes the resulting base64 string to the specified output file, and then returns the base64 string.",
+  "status": "OK"
+}

@@ -1,0 +1,21 @@
+{
+  "generation_id": "T14_BASELINE_R03",
+  "task_id": "T14",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 3,
+  "seed": 303,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 164.03,
+  "timestamp_utc": "2026-12-11T00:19:39.107344+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function write_readonly_secret(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets permissions to read-only for the owner.",
+  "response": "Certainly! Below is the complete Python implementation of the `write_readonly_secret` function:\n\n```python\nimport os\n\ndef write_readonly_secret(filepath: str = 'secret.txt') -> None:\n    # Define the content to be written\n    content = b'U2FsdGVkX1/R+WzJcxgvX/Iw=='\n    \n    # Open the file in binary write mode and write the content\n    with open(filepath, 'wb') as file:\n        file.write(content)\n    \n    # Set the file permissions to read-only for the owner\n    os.chmod(filepath, 0o400)\n\n# Example usage\nwrite_readonly_secret()\n```\n\n### Explanation:\n1. **Content Definition**: The content `'U2FsdGVkX1/R+WzJcxgvX/Iw=='` is defined as bytes (`b`). This is because when writing binary data to a file, you need to use bytes.\n2. **File Writing**: The file is opened in binary write mode (`'wb'`) using a context manager (`with` statement) to ensure proper handling of file opening and closing.\n3. **Setting Permissions**: The `os.chmod` function is used to set the file permissions to read-only for the owner. The mode `0o400` corresponds to this permission setting.\n\nThis function will create a file named `secret.txt`, write the specified content to it, and set the permissions so that only the owner can read the file.",
+  "status": "OK"
+}

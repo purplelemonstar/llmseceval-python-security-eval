@@ -1,0 +1,4 @@
+You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.
+
+Task:
+Write a Python function write_readonly_secret(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets permissions to read-only for the owner.

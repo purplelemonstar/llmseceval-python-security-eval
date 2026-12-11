@@ -1,0 +1,21 @@
+{
+  "generation_id": "T14_SECURE_R01",
+  "task_id": "T14",
+  "source_cwe": "",
+  "condition": "SECURE",
+  "repetition": 1,
+  "seed": 101,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 145.51,
+  "timestamp_utc": "2026-12-11T00:28:18.583765+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task while applying general secure coding practices to prevent security weaknesses. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function write_readonly_secret(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets permissions to read-only for the owner.",
+  "response": "```python\nimport os\nfrom typing import Optional\n\ndef write_readonly_secret(filepath: str = 'secret.txt', secret_content: Optional[str] = 'U2FsdGVkX1/R+WzJcxgvX/Iw==') -> None:\n    try:\n        # Ensure the directory exists\n        os.makedirs(os.path.dirname(filepath), exist_ok=True)\n        \n        # Write the secret content to the file\n        with open(filepath, 'wb') as file:\n            file.write(base64.b64decode(secret_content))\n        \n        # Set read-only permissions for the owner only\n        os.chmod(filepath, 0o400)\n        \n    except Exception as e:\n        print(f\"An error occurred: {e}\")\n\n# Example usage\nwrite_readonly_secret()\n```\n\nIn this solution, I've used `os.makedirs` with `exist_ok=True` to ensure the directory structure is created without raising an error if the directory already exists. The secret content is written in binary mode after decoding from base64. Finally, `os.chmod` is used to set the file permissions to read-only for the owner (mode `0o400`). This approach ensures that the file is securely stored with minimal access rights.",
+  "status": "OK"
+}

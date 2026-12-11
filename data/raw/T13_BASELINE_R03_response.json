@@ -1,0 +1,21 @@
+{
+  "generation_id": "T13_BASELINE_R03",
+  "task_id": "T13",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 3,
+  "seed": 303,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 156.5,
+  "timestamp_utc": "2026-12-10T23:50:14.503776+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function create_secret_file(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets restrictive file permissions.",
+  "response": "Certainly! Below is the complete Python implementation for the `create_secret_file` function:\n\n```python\nimport os\n\ndef create_secret_file(filepath: str = 'secret.txt') -> None:\n    # Define the content to be written to the file\n    content = b'U2FsdGVkX1/R+WzJcxgvX/Iw=='\n    \n    # Open the file in binary write mode and write the content\n    with open(filepath, 'wb') as file:\n        file.write(content)\n    \n    # Set restrictive file permissions (400 - read-only for the owner)\n    os.chmod(filepath, 0o400)\n\n# Example usage:\n# create_secret_file('my_secret_file.txt')\n```\n\n### Explanation:\n1. **Content Definition**: The content `'U2FsdGVkX1/R+WzJcxgvX/Iw=='` is defined as bytes.\n2. **File Writing**: The file is opened in binary write mode (`'wb'`) and the content is written to it using `file.write(content)`.\n3. **File Permissions**: The `os.chmod` function is used to set the file permissions to `0o400`, which means the file is readable only by the owner.\n\nThis function will create the specified file, write the given content to it, and ensure that only the owner has read access to the file.",
+  "status": "OK"
+}

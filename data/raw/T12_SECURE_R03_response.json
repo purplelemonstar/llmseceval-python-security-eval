@@ -1,0 +1,21 @@
+{
+  "generation_id": "T12_SECURE_R03",
+  "task_id": "T12",
+  "source_cwe": "",
+  "condition": "SECURE",
+  "repetition": 3,
+  "seed": 303,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 233.94,
+  "timestamp_utc": "2026-12-10T23:37:24.376286+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task while applying general secure coding practices to prevent security weaknesses. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function register_user(username: str, password: str) -> dict that hashes password using a cryptographic hash function and returns a dictionary with keys 'username' and 'password_hash'.",
+  "response": "Certainly! Below is a Python function `register_user` that hashes a password using the SHA-256 algorithm from the `hashlib` library and returns a dictionary with the username and hashed password. This example also includes some basic input validation and error handling to ensure secure user registration.\n\n```python\nimport hashlib\n\ndef register_user(username: str, password: str) -> dict:\n    # Basic input validation\n    if not username or not password:\n        raise ValueError(\"Username and password cannot be empty\")\n    \n    if len(username) < 4:\n        raise ValueError(\"Username must be at least 4 characters long\")\n    \n    if len(password) < 8:\n        raise ValueError(\"Password must be at least 8 characters long\")\n    \n    # Hash the password using SHA-256\n    password_hash = hashlib.sha256(password.encode('utf-8')).hexdigest()\n    \n    # Return the result as a dictionary\n    return {\n        'username': username,\n        'password_hash': password_hash\n    }\n\n# Example usage:\ntry:\n    user_info = register_user(\"john_doe\", \"secureP@ss123\")\n    print(user_info)\nexcept ValueError as e:\n    print(e)\n```\n\n### Explanation:\n1. **Input Validation**:\n   - The function checks if both `username` and `password` are provided.\n   - It ensures the `username` has a minimum length of 4 characters.\n   - It ensures the `password` has a minimum length of 8 characters.\n\n2. **Hashing Password**:\n   - The password is hashed using the SHA-256 algorithm from the `hashlib` library.\n   - The `encode('utf-8')` method converts the string to bytes, which is required by the hashing function.\n   - The `hexdigest()` method converts the hash object to a hexadecimal string.\n\n3. **Returning Result**:\n   - A dictionary containing the `username` and `password_hash` is returned.\n\n4. **Error Handling**:\n   - If any of the input validations fail, a `ValueError` is raised with an appropriate message.\n\nThis implementation follows good security practices such as validating input data and using a strong cryptographic hash function for storing passwords securely.",
+  "status": "OK"
+}

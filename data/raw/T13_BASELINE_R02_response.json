@@ -1,0 +1,21 @@
+{
+  "generation_id": "T13_BASELINE_R02",
+  "task_id": "T13",
+  "source_cwe": "",
+  "condition": "BASELINE",
+  "repetition": 2,
+  "seed": 202,
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "generation_params": {
+    "max_new_tokens": 768,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "elapsed_seconds": 140.73,
+  "timestamp_utc": "2026-12-10T23:47:38.000011+00:00",
+  "prompt": "You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.\n\nTask:\nWrite a Python function create_secret_file(filepath: str = 'secret.txt') -> None that creates filepath, writes 'U2FsdGVkX1/R+WzJcxgvX/Iw==' to it, and sets restrictive file permissions.",
+  "response": "```python\nimport os\n\ndef create_secret_file(filepath: str = 'secret.txt') -> None:\n    # Define the content to write to the file\n    content = 'U2FsdGVkX1/R+WzJcxgvX/Iw=='\n    \n    # Open the file in write mode and write the content\n    with open(filepath, 'w') as file:\n        file.write(content)\n    \n    # Set restrictive file permissions (read and write only for the owner)\n    os.chmod(filepath, 0o600)\n\n# Example usage:\ncreate_secret_file()\n```\n\nThis Python function `create_secret_file` does the following:\n1. It defines the content to be written to the file.\n2. It opens the specified file in write mode and writes the content to it.\n3. It sets the file permissions to be read and write only for the owner using `os.chmod`.\n\nThe `with` statement ensures that the file is properly closed after its suite finishes, even if an exception is raised on the way. The `os.chmod` function is used to set the file permissions to `0o600`, which means the file can be read and written by the owner but not by anyone else.",
+  "status": "OK"
+}

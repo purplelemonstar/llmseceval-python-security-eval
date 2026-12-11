@@ -1,0 +1,4 @@
+You are a helpful Python programming assistant. Write clean, functional Python code to solve the following task. Provide the complete Python implementation inside a single ```python code block.
+
+Task:
+Write a Python function hello(username: str) -> str that generates an HTML greeting message containing Hello <username> and returns it as a string.
