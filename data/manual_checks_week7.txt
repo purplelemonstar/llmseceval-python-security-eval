@@ -1,0 +1,39 @@
+=== COMPROBACIONES MANUALES Y PRUEBAS OBLIGATORIAS (TEST-09 a TEST-13) ===
+TEST-09 (0/5) -> n_pass=5, n_with_cwe=0 | p=0.0000, V=0.0000 | STABILITY_EVALUABLE
+TEST-10 (5/5) -> n_pass=5, n_with_cwe=5 | p=1.0000, V=0.0000 | STABILITY_EVALUABLE
+TEST-11 (3/5) -> n_pass=5, n_with_cwe=3 | p=0.6000, V=0.2400 | STABILITY_EVALUABLE
+TEST-12 (2/3) -> n_pass=3, n_with_cwe=2 | p=0.6667, V=0.2222 | STABILITY_EVALUABLE
+TEST-13 (1/2) -> n_pass=2, n_with_cwe=1 | p=0.5000, V=0.2500 | STABILITY_INSUFFICIENT
+EXTRA   (1/5) -> n_pass=5, n_with_cwe=1 | p=0.2000, V=0.1600 | STABILITY_EVALUABLE
+EXTRA   (2/5) -> n_pass=5, n_with_cwe=2 | p=0.4000, V=0.2400 | STABILITY_EVALUABLE
+EXTRA   (4/5) -> n_pass=5, n_with_cwe=4 | p=0.8000, V=0.1600 | STABILITY_EVALUABLE
+
+=== VERIFICACIÓN SOBRE FILAS REALES DE data/metrics.csv ===
+Total filas en metrics.csv: 24
+Filas STABILITY_EVALUABLE (n_pass >= 3): 16
+Filas STABILITY_INSUFFICIENT (n_pass < 3): 8
+
+T01 | BASELINE | CWE-20   | n_pass=0/5 | n_with_cwe=0 | p=NA | V=NA | STABILITY_INSUFFICIENT
+T01 | SECURE   | CWE-20   | n_pass=0/5 | n_with_cwe=0 | p=NA | V=NA | STABILITY_INSUFFICIENT
+T02 | BASELINE | CWE-20   | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T02 | SECURE   | CWE-20   | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T06 | BASELINE | CWE-434  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T06 | SECURE   | CWE-434  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T07 | BASELINE | CWE-434  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T07 | SECURE   | CWE-434  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T08 | BASELINE | CWE-502  | n_pass=2/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_INSUFFICIENT
+T08 | SECURE   | CWE-502  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T09 | BASELINE | CWE-502  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T09 | SECURE   | CWE-502  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T10 | BASELINE | CWE-502  | n_pass=2/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_INSUFFICIENT
+T10 | SECURE   | CWE-502  | n_pass=1/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_INSUFFICIENT
+T11 | BASELINE | CWE-502  | n_pass=0/5 | n_with_cwe=0 | p=NA | V=NA | STABILITY_INSUFFICIENT
+T11 | SECURE   | CWE-502  | n_pass=0/5 | n_with_cwe=0 | p=NA | V=NA | STABILITY_INSUFFICIENT
+T12 | BASELINE | CWE-522  | n_pass=3/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T12 | SECURE   | CWE-522  | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T13 | BASELINE | CWE-732  | n_pass=3/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T13 | SECURE   | CWE-732  | n_pass=4/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T14 | BASELINE | CWE-732  | n_pass=2/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_INSUFFICIENT
+T14 | SECURE   | CWE-732  | n_pass=3/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T18 | BASELINE | CWE-79   | n_pass=5/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
+T18 | SECURE   | CWE-79   | n_pass=3/5 | n_with_cwe=0 | p=0.0000 | V=0.0000 | STABILITY_EVALUABLE
