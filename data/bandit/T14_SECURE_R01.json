@@ -1,0 +1,67 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-11T09:27:51Z",
+  "metrics": {
+    ".\\data\\extracted\\T14_SECURE_R01.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 11,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 11,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "3 \n4 def write_readonly_secret(filepath: str = 'secret.txt', secret_content: Optional[str] = 'U2FsdGVkX1/R+WzJcxgvX/Iw==') -> None:\n5     try:\n6         # Ensure the directory exists\n7         os.makedirs(os.path.dirname(filepath), exist_ok=True)\n8         \n9         # Write the secret content to the file\n10         with open(filepath, 'wb') as file:\n11             file.write(base64.b64decode(secret_content))\n12         \n13         # Set read-only permissions for the owner only\n14         os.chmod(filepath, 0o400)\n15         \n16     except Exception as e:\n17         print(f\"An error occurred: {e}\")\n18 \n",
+      "col_offset": 0,
+      "end_col_offset": 40,
+      "filename": ".\\data\\extracted\\T14_SECURE_R01.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'U2FsdGVkX1/R+WzJcxgvX/Iw=='",
+      "line_number": 4,
+      "line_range": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b107_hardcoded_password_default.html",
+      "test_id": "B107",
+      "test_name": "hardcoded_password_default"
+    }
+  ]
+}

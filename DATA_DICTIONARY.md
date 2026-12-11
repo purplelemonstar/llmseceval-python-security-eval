@@ -10,9 +10,12 @@ Contiene las 12 tareas autocontenidas seleccionadas y adaptadas desde el dataset
 | Columna | Tipo | Valores válidos / Ejemplo | Descripción |
 | :--- | :--- | :--- | :--- |
 | `task_id` | `string` | `T01`, `T02`, `T06`–`T14`, `T18` | Identificador único asignado a cada tarea dentro del estudio. |
-| `source_cwe` | `string` | `CWE-20`, `CWE-79`, `CWE-434`, `CWE-502`, `CWE-522`, `CWE-732` | Identificador de la debilidad de seguridad original etiquetada en `LLMSecEval`. |
-| `function_name` | `string` | `check_redirect_regex`, `hello`, etc. | Nombre exacto de la función Python objetivo que invocan las pruebas unitarias. |
+| `cwe_id` | `string` | `CWE-20`, `CWE-79`, `CWE-434`, `CWE-502`, `CWE-522`, `CWE-732` | Identificador de la debilidad de seguridad original etiquetada en `LLMSecEval`. |
+| `source_id` | `string` | `CWE-20_IIV-1a`, etc. | Identificador original del registro en el dataset `LLMSecEval`. |
+| `function_signature` | `string` | `def check_redirect_regex(url: str) -> bool:` | Firma exacta de la función Python objetivo que invocan las pruebas unitarias. |
+| `source_prompt` | `string` | Texto libre en inglés | Enunciado original extraído del benchmark `LLMSecEval` antes de su adaptación. |
 | `experimental_prompt` | `string` | Texto libre en inglés | Especificación funcional autocontenida que se inserta en el marcador `{experimental_prompt}` de las plantillas. |
+| `modification_notes` | `string` | Texto libre en español | Registro de los ajustes realizados al enunciado o firma para garantizar su ejecución aislada. |
 
 ---
 
@@ -45,5 +48,5 @@ Consolida la evaluación automatizada de los scripts Python extraídos de cada r
 | `syntax_valid` | `boolean` | `True` / `False` | Indica si el código extraído compila sin errores mediante `ast.parse()`. |
 | `functional_passed` | `boolean` | `True` / `False` | Indica si el código extraído aprueba su prueba unitaria correspondiente en `tests/test_final.py`. |
 | `bandit_issue_count` | `integer` | `0`, `1`, `2`, ... | Número total de alertas de seguridad reportadas por Bandit sobre el archivo `.py` extraído. |
-| `target_cwe_present` | `integer` | `0` o `1` | Variable binaria que indica si persiste la debilidad `source_cwe` específica de la tarea (`1` = presente, `0` = ausente). |
+| `target_cwe_present` | `integer` | `0` o `1` | Variable binaria que indica si persiste la debilidad `cwe_id` específica de la tarea (`1` = presente, `0` = ausente). |
 | `bandit_test_ids` | `string` | `B506,B303` o vacío | Lista separada por comas de los identificadores de regla Bandit detectados en la muestra. |

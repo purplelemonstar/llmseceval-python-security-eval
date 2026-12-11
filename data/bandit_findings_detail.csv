@@ -1,0 +1,2 @@
+generation_id,task_id,condition,repetition,cwe_id,test_id,test_name,reported_cwe,severity,confidence,line_number,issue_text
+T14_SECURE_R01,T14,SECURE,1,CWE-732,B107,hardcoded_password_default,CWE-259,LOW,MEDIUM,4,Possible hardcoded password: 'U2FsdGVkX1/R+WzJcxgvX/Iw=='

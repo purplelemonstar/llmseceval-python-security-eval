@@ -1,0 +1,8 @@
+=== INTEGRITY LOG - SEMANA 6 (PROCESSED) ===
+Total filas generations.csv: 120
+Total filas findings.csv: 1
+IDs únicos en generations.csv: True
+IDs únicos en findings.csv: True
+Findings huérfanos: 0
+Errores de integridad: 0
+ESTADO FINAL: INTEGRIDAD VERIFICADA OK
