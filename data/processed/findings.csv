@@ -1,0 +1,2 @@
+finding_id,generation_id,test_id,test_name,cwe_id,severity,confidence,line_number,issue_text
+F0001,T14_SECURE_R01,B107,hardcoded_password_default,CWE-259,LOW,MEDIUM,4,Possible hardcoded password: 'U2FsdGVkX1/R+WzJcxgvX/Iw=='

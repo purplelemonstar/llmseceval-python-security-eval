@@ -1,0 +1,17 @@
+rq,metric,value
+CONTEXT,total_generations,120
+CONTEXT,functional_pass_total,78 (65.0%)
+CONTEXT,functional_fail_total,42 (35.0%)
+CONTEXT,combinations_evaluable,16/24 (66.7%)
+CONTEXT,combinations_insufficient,8/24 (33.3%)
+RQ1,mean_frequency_p_evaluable,0.0000
+RQ1,max_frequency_p_evaluable,0.0000
+RQ1,evaluable_combinations_with_cwe,0/16
+RQ2,mean_bernoulli_variance_V_evaluable,0.0000
+RQ2,pattern_stable_absence_p0,16/16
+RQ2,pattern_intermittent_0_lt_p_lt_1,0/16
+RQ2,pattern_stable_presence_p1,0/16
+RQ3,paired_evaluable_tasks_count,"7/12 (T02, T06, T07, T09, T12, T13, T18)"
+RQ3,mean_delta_p_secure_minus_baseline,0.0000
+RQ3,mean_delta_V_secure_minus_baseline,0.0000
+RQ3,mean_delta_n_pass_secure_minus_baseline,+0.14
